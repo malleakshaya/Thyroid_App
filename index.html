@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thyroid Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="brand">ThyroTrack</div>
+      <div class="nav-links">
+        <a href="{{ url_for('batch') }}">Batch Prediction</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="card">
+        <h1>Patient Input Form</h1>
+        <form method="post" action="{{ url_for('predict') }}" class="grid-form">
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" min="0" required />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>TSH</label>
+            <input type="number" step="0.01" name="tsh" required />
+          </div>
+          <div class="form-group">
+            <label>T3</label>
+            <input type="number" step="0.01" name="t3" required />
+          </div>
+          <div class="form-group">
+            <label>T4</label>
+            <input type="number" step="0.01" name="t4" required />
+          </div>
+          <div class="form-group">
+            <label>Pregnancy Status</label>
+            <select name="pregnancy_status">
+              <option value="Unknown">Unknown</option>
+              <option value="Pregnant">Pregnant</option>
+              <option value="Not Pregnant">Not Pregnant</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Family History</label>
+            <select name="family_history" required>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Run Prediction</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

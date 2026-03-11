@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batch Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="brand">ThyroTrack</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">Single Prediction</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="card">
+        <h1>Batch Prediction</h1>
+        <form method="post" enctype="multipart/form-data">
+          <div class="form-group">
+            <label>Upload CSV</label>
+            <input type="file" name="file" accept=".csv" required />
+          </div>
+          <button type="submit" class="btn primary">Run Batch Prediction</button>
+        </form>
+        {% if download_csv %}
+        <div class="downloads">
+          <a class="btn secondary" href="{{ url_for('download_file', filename=download_csv) }}">Download CSV</a>
+          <a class="btn secondary" href="{{ url_for('download_file', filename=download_pdf) }}">Download PDF Summary</a>
+        </div>
+        {% endif %}
+        {% if result_table %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {% for key in result_table[0].keys() %}
+                <th>{{ key }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in result_table %}
+              <tr>
+                {% for value in row.values() %}
+                <td>{{ value }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+  </html>

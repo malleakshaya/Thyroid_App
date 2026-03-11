@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="brand">ThyroTrack</div>
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}">New Prediction</a>
+        <a href="{{ url_for('batch') }}">Batch Prediction</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="card">
+        <h1>Prediction Result</h1>
+        <div class="result-grid">
+          <div>
+            <h3>Predicted Class</h3>
+            <p class="highlight">{{ predicted }}</p>
+            <h3>Risk Level</h3>
+            <p class="risk">{{ risk }}</p>
+            <a class="btn secondary" href="{{ url_for('download_file', filename=report_name) }}">Download PDF Report</a>
+          </div>
+          <div>
+            <h3>Probability Distribution</h3>
+            <img class="chart" src="data:image/png;base64,{{ prob_chart }}" />
+          </div>
+        </div>
+        <div class="card nested">
+          <h3>Feature Contribution</h3>
+          <img class="chart" src="data:image/png;base64,{{ contrib_chart }}" />
+        </div>
+        <div class="card nested">
+          <h3>Probability Table</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Probability</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for key, value in probabilities.items() %}
+              <tr>
+                <td>{{ key }}</td>
+                <td>{{ '%.3f'|format(value) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
